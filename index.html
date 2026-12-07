@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0 and open-source projects.">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, and Duplicate Tab.">
   <title>Wong Zhen Yi | Coding Portfolio</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,22 +56,41 @@
         </div>
       </article>
 
-      <div class="projects">
-        <article class="project project-tabs">
-          <div class="project-icon tab-icon" aria-hidden="true"><i></i></div>
-          <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Chrome Extensions</li></ul>
-          <h3>Duplicate Tab</h3>
-          <p>A Chrome and Edge extension that duplicates the active tab and its navigation history with a keyboard shortcut.</p>
-          <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Duplicate-Tab-Extension" aria-label="Duplicate Tab source code on GitHub">Source code <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project project-news">
-          <div class="project-icon news-icon" aria-hidden="true"><i></i></div>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>RSS</li></ul>
-          <h3>Free Market News</h3>
-          <p>A Python prototype that gathers market news from RSS feeds, removes duplicate articles, and displays the results in a local dashboard.</p>
-          <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Free-Market-news" aria-label="Free Market News source code on GitHub">Source code <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
+      <article class="feature" aria-labelledby="computer-link-title">
+        <div class="feature-copy">
+          <h3 id="computer-link-title">Computer Link</h3>
+          <p>Control your own computers remotely and move files between them over Tailscale or your local network.</p>
+          <ul class="tags" aria-label="Technologies"><li>Rust</li><li>GStreamer</li><li>QUIC</li></ul>
+          <a class="text-link" href="assets/computer-link-launcher.webp">Open launcher screenshot <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="feature-art feature-art-computer">
+          <img class="desktop-shot" src="assets/computer-link-launcher.webp" width="1440" height="900" loading="lazy" alt="Computer Link launcher with a simulated device list, remote desktop controls, and Send and Get file transfer panels.">
+        </div>
+      </article>
+
+      <article class="feature" aria-labelledby="rubicon-title">
+        <div class="feature-copy">
+          <h3 id="rubicon-title">Rubicon</h3>
+          <p>A self-hosted media server for watching your own movies and TV shows in a browser, with on-the-fly transcoding and playback progress shared across devices.</p>
+          <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Node.js</li><li>FFmpeg</li></ul>
+          <div class="project-links">
+            <a class="text-link" href="assets/rubicon-home.webp">Desktop screenshot <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="assets/rubicon-mobile-library.webp">Phone screenshot <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="feature-art feature-art-rubicon">
+          <img class="desktop-shot" src="assets/rubicon-home.webp" width="1440" height="900" loading="lazy" alt="Rubicon’s desktop home screen showing Continue watching and a shelf of fictional movies.">
+          <img class="phone-shot" src="assets/rubicon-mobile-library.webp" width="390" height="844" loading="lazy" alt="Rubicon’s movie poster grid on a phone.">
+        </div>
+      </article>
+
+      <article class="project project-tabs">
+        <div class="project-icon tab-icon" aria-hidden="true"><i></i></div>
+        <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Chrome Extensions</li></ul>
+        <h3>Duplicate Tab</h3>
+        <p>A Chrome and Edge extension that duplicates the active tab and its navigation history with a keyboard shortcut.</p>
+        <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Duplicate-Tab-Extension" aria-label="Duplicate Tab source code on GitHub">Source code <span aria-hidden="true">↗</span></a>
+      </article>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
