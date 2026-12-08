@@ -32,6 +32,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body {
   margin: 0;
   background: var(--page);
@@ -293,11 +296,17 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; }
 .case-header .button { margin-block-start: .8rem; }
 .case-cover { margin-block-start: 2rem; }
 .case-image { padding: clamp(1rem, 4vw, 3rem); border-radius: 1.2rem; background: var(--violet-panel); }
+.case-image-computer { background: var(--computer-panel); }
+.case-image-rubicon { background: var(--rubicon-panel); }
 .case-cover img { max-inline-size: 57rem; margin-inline: auto; }
 figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem; }
 .case-section { margin-block-start: clamp(2.5rem, 6vw, 4rem); }
 .case-section > p { max-inline-size: 68ch; margin-block-start: .9rem; }
 .case-section p { color: var(--muted); }
+.case-section code {
+  font: .92em/1.4 ui-monospace, monospace;
+  color: var(--accent);
+}
 .decisions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -310,8 +319,9 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 1rem;
-  margin-block-start: 2rem;
+  margin-block-start: 1.3rem;
 }
+.case-gallery-single { grid-template-columns: minmax(0, 1fr); max-inline-size: 16rem; }
 .case-gallery figure { display: grid; grid-template-rows: 1fr auto; }
 .case-gallery .case-image { display: grid; place-items: center; }
 .case-phone { background: var(--violet-grid); }

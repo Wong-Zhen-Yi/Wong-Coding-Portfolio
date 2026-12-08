@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, and Duplicate Tab.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wong Zhen Yi | Coding Portfolio">
+  <meta property="og:description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, and Duplicate Tab.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Wong-Zhen-Yi/Wong-Coding-Portfolio/main/assets/dashboard-2.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wong Zhen Yi | Coding Portfolio">
+  <meta name="twitter:description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, and Duplicate Tab.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Wong-Zhen-Yi/Wong-Coding-Portfolio/main/assets/dashboard-2.webp">
   <title>Wong Zhen Yi | Coding Portfolio</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,11 +22,11 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span> Wong Zhen Yi</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&gt;_</span> Wong Zhen Yi</a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a class="nav-github" href="https://github.com/Wong-Zhen-Yi">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-github" href="https://github.com/Wong-Zhen-Yi" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -47,12 +55,12 @@
           </ul>
           <div class="project-links">
             <a class="text-link" href="budget-terminal.html">Read case study <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Budget-Terminal-2.0">Source code <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Budget-Terminal-2.0" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="feature-art">
-          <img class="desktop-shot" src="assets/dashboard-2.webp" width="1600" height="1000" alt="Budget Terminal desktop dashboard with a demo portfolio, allocation chart, agent chat, and heatmap.">
-          <img class="phone-shot" src="assets/mobile-dashboard-2.webp" width="390" height="844" alt="">
+          <img class="desktop-shot" src="assets/dashboard-2.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Budget Terminal desktop dashboard with a demo portfolio, allocation chart, agent chat, and heatmap.">
+          <img class="phone-shot" src="assets/mobile-dashboard-2.webp" width="390" height="844" loading="lazy" decoding="async" alt="Budget Terminal phone dashboard with portfolio data and charts stacked vertically.">
         </div>
       </article>
 
@@ -61,10 +69,13 @@
           <h3 id="computer-link-title">Computer Link</h3>
           <p>Control your own computers remotely and move files between them over Tailscale or your local network.</p>
           <ul class="tags" aria-label="Technologies"><li>Rust</li><li>GStreamer</li><li>QUIC</li></ul>
-          <a class="text-link" href="assets/computer-link-launcher.webp">Open launcher screenshot <span aria-hidden="true">→</span></a>
+          <div class="project-links">
+            <a class="text-link" href="computer-link.html">Read case study <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://github.com/Wong-Zhen-Yi/computer-link" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="feature-art feature-art-computer">
-          <img class="desktop-shot" src="assets/computer-link-launcher.webp" width="1440" height="900" loading="lazy" alt="Computer Link launcher with a simulated device list, remote desktop controls, and Send and Get file transfer panels.">
+          <img class="desktop-shot" src="assets/computer-link-launcher.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Computer Link launcher with a simulated device list, remote desktop controls, and Send and Get file transfer panels.">
         </div>
       </article>
 
@@ -74,22 +85,22 @@
           <p>A self-hosted media server for watching your own movies and TV shows in a browser, with on-the-fly transcoding and playback progress shared across devices.</p>
           <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Node.js</li><li>FFmpeg</li></ul>
           <div class="project-links">
-            <a class="text-link" href="assets/rubicon-home.webp">Desktop screenshot <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="assets/rubicon-mobile-library.webp">Phone screenshot <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="rubicon.html">Read case study <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Rubicon" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="feature-art feature-art-rubicon">
-          <img class="desktop-shot" src="assets/rubicon-home.webp" width="1440" height="900" loading="lazy" alt="Rubicon’s desktop home screen showing Continue watching and a shelf of fictional movies.">
-          <img class="phone-shot" src="assets/rubicon-mobile-library.webp" width="390" height="844" loading="lazy" alt="Rubicon’s movie poster grid on a phone.">
+          <img class="desktop-shot" src="assets/rubicon-home.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Rubicon’s desktop home screen showing Continue watching and a shelf of fictional movies.">
+          <img class="phone-shot" src="assets/rubicon-mobile-library.webp" width="390" height="844" loading="lazy" decoding="async" alt="Rubicon’s movie poster grid on a phone.">
         </div>
       </article>
 
-      <article class="project project-tabs">
+      <article class="project project-tabs" aria-labelledby="duplicate-tab-title">
         <div class="project-icon tab-icon" aria-hidden="true"><i></i></div>
         <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Chrome Extensions</li></ul>
-        <h3>Duplicate Tab</h3>
+        <h3 id="duplicate-tab-title">Duplicate Tab</h3>
         <p>A Chrome and Edge extension that duplicates the active tab and its navigation history with a keyboard shortcut.</p>
-        <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Duplicate-Tab-Extension" aria-label="Duplicate Tab source code on GitHub">Source code <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Duplicate-Tab-Extension" target="_blank" rel="noopener noreferrer" aria-label="Duplicate Tab source code on GitHub">Source code <span aria-hidden="true">↗</span></a>
       </article>
     </section>
 
@@ -97,13 +108,13 @@
       <h2 id="about-title">About me</h2>
       <div>
         <p>I work mainly in React and TypeScript. On Budget Terminal, I document decisions like how pages refresh and use automated checks to catch regressions.</p>
-        <a class="text-link" href="https://github.com/Wong-Zhen-Yi">Find me on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/Wong-Zhen-Yi" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span>Wong Zhen Yi</span>
+      <a href="#top">Wong Zhen Yi</a>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
