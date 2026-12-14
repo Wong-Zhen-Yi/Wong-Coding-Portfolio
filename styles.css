@@ -344,3 +344,71 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
   .terminal-tile { inline-size: 34%; }
   .feature-art { min-block-size: auto; }
 }
+
+/* Project grid: 4 apps per row on desktop */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.app-card {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+.card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--violet-panel);
+}
+.card-media-computer { background: var(--computer-panel); }
+.card-media-rubicon { background: var(--rubicon-panel); }
+.card-media-tabs { background: var(--tab-panel); }
+.card-media video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.card-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+.video-badge {
+  position: absolute;
+  inset-inline-start: .65rem;
+  inset-block-end: .65rem;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: rgb(20 18 29 / .78);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 650;
+}
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+.card-body h3 { font-size: 1.45rem; }
+.card-body > p:not(.section-label) {
+  color: var(--muted);
+  font-size: .94rem;
+  margin-block-start: .55rem;
+}
+.card-body .tags { margin-block: .85rem .35rem; }
+.card-body .project-links { margin-block-start: auto; }
+@media (max-width: 64rem) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
