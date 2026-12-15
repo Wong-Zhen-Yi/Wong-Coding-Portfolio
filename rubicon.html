@@ -41,9 +41,11 @@
 
     <figure class="case-cover">
       <div class="case-image case-image-rubicon">
-        <img src="assets/rubicon-home.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="Rubicon’s desktop home screen showing Continue watching and a shelf of fictional movies.">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/rubicon-home.webp" width="1440" height="900" style="display:block;width:100%;height:auto;border-radius:.65rem" aria-label="Demo video of Rubicon: library home screen, continue watching, transcoding, QR pairing and shared watch progress">
+          <source src="assets/videos/rubicon.mp4" type="video/mp4">
+        </video>
       </div>
-      <figcaption>The home screen with fictional titles from a demo library.</figcaption>
+      <figcaption>Rubicon in 26 seconds: your library in any browser, continue watching, on-the-fly transcoding, and QR pairing — with fictional titles from a demo library.</figcaption>
     </figure>
 
     <section class="case-section" aria-labelledby="overview">
@@ -93,5 +95,10 @@
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <script>
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+    }
+  </script>
 </body>
 </html>
