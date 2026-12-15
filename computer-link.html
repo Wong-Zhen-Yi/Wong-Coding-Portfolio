@@ -41,9 +41,11 @@
 
     <figure class="case-cover">
       <div class="case-image case-image-computer">
-        <img src="assets/computer-link-launcher.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="Computer Link launcher with a simulated device list, remote desktop controls, and Send and Get file transfer panels.">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/computer-link-launcher.webp" width="1440" height="900" style="display:block;width:100%;height:auto;border-radius:.65rem" aria-label="Demo video of Computer Link: launcher, remote desktop controls, streaming, file transfer and phone power controls">
+          <source src="assets/videos/computer-link.mp4" type="video/mp4">
+        </video>
       </div>
-      <figcaption>The launcher with a simulated device list and file transfer panels.</figcaption>
+      <figcaption>Computer Link in 26 seconds: pair through Tailscale, connect, stream, move files, and control power from your phone.</figcaption>
     </figure>
 
     <section class="case-section" aria-labelledby="overview">
@@ -81,5 +83,10 @@
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <script>
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+    }
+  </script>
 </body>
 </html>
