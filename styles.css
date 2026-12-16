@@ -25,6 +25,7 @@
   --tab-icon: #efb69e;
   --computer-panel: #1b2c2b;
   --rubicon-panel: #22273a;
+  --open-flow-panel: #17302c;
   --shot-frame: #16111f;
   --shot-shadow: rgb(0 0 0 / .42);
   --display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -298,6 +299,7 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; }
 .case-image { padding: clamp(1rem, 4vw, 3rem); border-radius: 1.2rem; background: var(--violet-panel); }
 .case-image-computer { background: var(--computer-panel); }
 .case-image-rubicon { background: var(--rubicon-panel); }
+.case-image-open-flow { background: var(--open-flow-panel); }
 .case-cover img { max-inline-size: 57rem; margin-inline: auto; }
 figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem; }
 .case-section { margin-block-start: clamp(2.5rem, 6vw, 4rem); }
@@ -368,6 +370,7 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
 .card-media-computer { background: var(--computer-panel); }
 .card-media-rubicon { background: var(--rubicon-panel); }
 .card-media-tabs { background: var(--tab-panel); }
+.card-media-open-flow { background: var(--open-flow-panel); }
 .card-media video {
   display: block;
   inline-size: 100%;
