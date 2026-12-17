@@ -22,6 +22,7 @@
   --terminal-dots: #624783;
   --terminal-ink: #fff;
   --tab-panel: #30232b;
+  --tab-icon: #efb69e;
   --computer-panel: #1b2c2b;
   --rubicon-panel: #22273a;
   --open-flow-panel: #17302c;
@@ -173,6 +174,20 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; }
 
 .work, .about { scroll-margin-block-start: 1rem; }
 .work > h2 { margin-block-end: 1.05rem; }
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+}
+.feature + .feature { margin-block-start: 1rem; }
+.feature-copy { align-self: center; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.feature-copy > p:not(.section-label), .project > p {
+  color: var(--muted);
+  max-inline-size: 46ch;
+  margin-block-start: .85rem;
+}
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -210,6 +225,67 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; }
   font-size: .92rem;
   font-weight: 650;
 }
+.feature-art {
+  position: relative;
+  display: grid;
+  align-items: center;
+  align-content: center;
+  min-block-size: 17rem;
+  padding: 6% 15% 6% 7%;
+  border-radius: 0 1.43rem 1.43rem 0;
+  background: var(--violet-panel);
+}
+.feature-art-computer {
+  padding-inline: 7%;
+  background: var(--computer-panel);
+}
+.feature-art-rubicon { background: var(--rubicon-panel); }
+.desktop-shot, .phone-shot, .case-image img {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  box-shadow: 0 .7rem 1.9rem var(--shot-shadow);
+}
+.phone-shot {
+  position: absolute;
+  inset-inline-end: 6%;
+  inset-block-end: 8%;
+  inline-size: 17%;
+  border: .2rem solid var(--shot-frame);
+}
+.project {
+  display: grid;
+  justify-items: start;
+  margin-block-start: 1rem;
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.15rem);
+}
+.project-tabs { background: var(--tab-panel); }
+.project .tags { margin-block: .85rem .65rem; }
+.project .text-link { margin-block-start: .5rem; }
+.project-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: .75rem;
+  background: var(--page);
+}
+.project-icon i, .tab-icon i::before {
+  display: block;
+  inline-size: 1.18rem;
+  block-size: .88rem;
+  border: .11rem solid currentColor;
+  border-radius: .15rem;
+}
+.tab-icon { color: var(--tab-icon); }
+.tab-icon i { position: relative; margin: .33rem 0 0 .33rem; }
+.tab-icon i::before {
+  content: "";
+  position: absolute;
+  inset: -.45rem auto auto -.45rem;
+  clip-path: polygon(0 0, 100% 0, 100% 25%, 38% 25%, 38% 100%, 0 100%);
+}
 .about {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
@@ -232,11 +308,6 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; }
 .case-image-computer { background: var(--computer-panel); }
 .case-image-rubicon { background: var(--rubicon-panel); }
 .case-image-open-flow { background: var(--open-flow-panel); }
-.case-image img {
-  border: 1px solid var(--line);
-  border-radius: .65rem;
-  box-shadow: 0 .7rem 1.9rem var(--shot-shadow);
-}
 .case-cover img { max-inline-size: 57rem; margin-inline: auto; }
 figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem; }
 .case-section { margin-block-start: clamp(2.5rem, 6vw, 4rem); }
@@ -248,7 +319,7 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
 }
 .decisions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
   margin-block-start: 1.3rem;
 }
@@ -271,6 +342,9 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
   .hero-art { aspect-ratio: 1; }
   .terminal-chevron { border-width: .35rem; }
   .terminal-cursor { block-size: .35rem; }
+  .feature { grid-template-columns: 1fr; }
+  .feature-art { border-radius: 0 0 1.43rem 1.43rem; }
+  .phone-shot { inset-block-end: 6%; }
 }
 
 @media (max-width: 36rem) {
@@ -278,6 +352,7 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
   .hero { padding-block: 2rem; }
   .hero-art { aspect-ratio: 2.2; }
   .terminal-tile { inline-size: 34%; }
+  .feature-art { min-block-size: auto; }
 }
 
 /* Project grid: 4 apps per row on desktop */
@@ -304,11 +379,30 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
 .card-media-rubicon { background: var(--rubicon-panel); }
 .card-media-tabs { background: var(--tab-panel); }
 .card-media-open-flow { background: var(--open-flow-panel); }
+.card-media-device-simulator { background: #1d2b2e; }
 .card-media video {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+}
+.card-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+.video-badge {
+  position: absolute;
+  inset-inline-start: .65rem;
+  inset-block-end: .65rem;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: rgb(20 18 29 / .78);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 650;
 }
 .card-body {
   display: flex;
@@ -324,31 +418,9 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
 }
 .card-body .tags { margin-block: .85rem .35rem; }
 .card-body .project-links { margin-block-start: auto; }
-@media (max-width: 72rem) {
-  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 52rem) {
+@media (max-width: 64rem) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 36rem) {
   .project-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-/* Case-study cover video (was inline styles) and private-repo note */
-.case-video {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  border-radius: .65rem;
-}
-video:focus-visible { outline: .16rem solid var(--accent); outline-offset: .25rem; }
-.private-note {
-  display: inline-block;
-  margin-block-start: .8rem;
-  padding: .6rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: .6rem;
-  color: var(--muted);
-  font-weight: 650;
-}
-main:focus { outline: none; }
