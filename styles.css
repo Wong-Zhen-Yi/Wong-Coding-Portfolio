@@ -202,6 +202,14 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 .text-link:hover { text-decoration: underline; }
+.private-repo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 650;
+}
 .about {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
