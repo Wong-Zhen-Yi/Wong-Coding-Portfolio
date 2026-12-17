@@ -1,20 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, Duplicate Tab, OpenFlow, OpenCutStudio, Singapore Semiconductor Terminal, and Device Simulator.">
+  <meta name="theme-color" content="#14121d">
+  <link rel="canonical" href="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/">
+  <meta property="og:url" content="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/">
+  <meta name="description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, Duplicate Tab, OpenFlow, OpenCutStudio, Semicon Industry Singapore, and Device Simulator.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wong Zhen Yi | Coding Portfolio">
-  <meta property="og:description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, Duplicate Tab, OpenFlow, OpenCutStudio, Singapore Semiconductor Terminal, and Device Simulator.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/Wong-Zhen-Yi/Wong-Coding-Portfolio/main/assets/dashboard-2.webp">
+  <meta property="og:description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, Duplicate Tab, OpenFlow, OpenCutStudio, Semicon Industry Singapore, and Device Simulator.">
+  <meta property="og:image" content="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/assets/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Budget Terminal dashboard with demo portfolio data">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wong Zhen Yi | Coding Portfolio">
-  <meta name="twitter:description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, Duplicate Tab, OpenFlow, OpenCutStudio, Singapore Semiconductor Terminal, and Device Simulator.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/Wong-Zhen-Yi/Wong-Coding-Portfolio/main/assets/dashboard-2.webp">
+  <meta name="twitter:description" content="Coding portfolio of Wong Zhen Yi, featuring Budget Terminal 2.0, Computer Link, Rubicon, Duplicate Tab, OpenFlow, OpenCutStudio, Semicon Industry Singapore, and Device Simulator.">
+  <meta name="twitter:image" content="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/assets/social-card.jpg">
   <title>Wong Zhen Yi | Coding Portfolio</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -30,7 +37,7 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="shell">
+  <main id="main" tabindex="-1" class="shell">
     <section class="hero" aria-labelledby="intro">
       <div class="hero-copy">
         <p class="section-label">Coding portfolio</p>
@@ -48,8 +55,9 @@
       <div class="project-grid">
         <article class="app-card" aria-labelledby="budget-title">
           <div class="card-media">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/dashboard-2.webp" aria-label="Demo video of Budget Terminal: portfolio, dashboard, charts, focus and personal finance pages with demo data">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/dashboard-2.webp" width="1440" height="900" aria-label="Demo video of Budget Terminal: portfolio, dashboard, charts, focus and personal finance pages with demo data">
               <source src="https://wong-zhen-yi.github.io/Budget-Terminal/assets/screenshots/demo-tour.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="https://wong-zhen-yi.github.io/Budget-Terminal/assets/screenshots/demo-tour.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -58,7 +66,7 @@
             <p>A desktop workspace for researching markets, tracking portfolios, and managing personal finances.</p>
             <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Electron</li><li>SQLite</li></ul>
             <div class="project-links">
-              <a class="text-link" href="budget-terminal.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="budget-terminal.html" aria-label="Budget Terminal 2.0 case study">Case study <span aria-hidden="true">→</span></a>
               <span class="private-repo">Private repo</span>
             </div>
           </div>
@@ -66,8 +74,9 @@
 
         <article class="app-card" aria-labelledby="computer-link-title">
           <div class="card-media card-media-computer">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/computer-link-launcher.webp" aria-label="Demo video of Computer Link: launcher, remote desktop controls, streaming, file transfer and phone power controls">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/computer-link-launcher.webp" width="1440" height="900" aria-label="Demo video of Computer Link: launcher, remote desktop controls, streaming, file transfer and phone power controls">
               <source src="assets/videos/computer-link.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="assets/videos/computer-link.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -75,7 +84,7 @@
             <p>Control your own computers remotely and move files between them over Tailscale or your local network.</p>
             <ul class="tags" aria-label="Technologies"><li>Rust</li><li>GStreamer</li><li>QUIC</li></ul>
             <div class="project-links">
-              <a class="text-link" href="computer-link.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="computer-link.html" aria-label="Computer Link case study">Case study <span aria-hidden="true">→</span></a>
               <span class="private-repo">Private repo</span>
             </div>
           </div>
@@ -83,8 +92,9 @@
 
         <article class="app-card" aria-labelledby="rubicon-title">
           <div class="card-media card-media-rubicon">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/rubicon-home.webp" aria-label="Demo video of Rubicon: library home screen, continue watching, transcoding, QR pairing and shared watch progress">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/rubicon-home.webp" width="1440" height="900" aria-label="Demo video of Rubicon: library home screen, continue watching, transcoding, QR pairing and shared watch progress">
               <source src="assets/videos/rubicon.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="assets/videos/rubicon.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -92,7 +102,7 @@
             <p>A self-hosted media server for watching your own movies and TV shows in a browser, with on-the-fly transcoding and playback progress shared across devices.</p>
             <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Node.js</li><li>FFmpeg</li></ul>
             <div class="project-links">
-              <a class="text-link" href="rubicon.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="rubicon.html" aria-label="Rubicon case study">Case study <span aria-hidden="true">→</span></a>
               <span class="private-repo">Private repo</span>
             </div>
           </div>
@@ -100,8 +110,9 @@
 
         <article class="app-card" aria-labelledby="duplicate-tab-title">
           <div class="card-media card-media-tabs">
-            <video autoplay muted loop playsinline preload="metadata" aria-label="Demo video of Duplicate Tab: pressing Alt+Shift+D to duplicate the active tab with its navigation history">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/duplicate-tab-poster.webp" width="1440" height="900" aria-label="Demo video of Duplicate Tab: pressing Alt+Shift+D to duplicate the active tab with its navigation history">
               <source src="assets/videos/duplicate-tab.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="assets/videos/duplicate-tab.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -109,15 +120,16 @@
             <p>A Chrome and Edge extension that duplicates the active tab and its navigation history with a keyboard shortcut.</p>
             <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Chrome Extensions</li></ul>
             <div class="project-links">
-              <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Duplicate-Tab-Extension" target="_blank" rel="noopener noreferrer" aria-label="Duplicate Tab source code on GitHub">Source <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/Wong-Zhen-Yi/Duplicate-Tab-Extension" target="_blank" rel="noopener noreferrer" aria-label="Duplicate Tab source code on GitHub (opens in new tab)">Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
 
         <article class="app-card" aria-labelledby="open-flow-title">
           <div class="card-media card-media-open-flow">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/open-flow-poster.webp" aria-label="Demo video of OpenFlow: hold a shortcut to dictate, Whisper transcribes on your PC, and the text is pasted where you type">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/open-flow-poster.webp" width="1440" height="900" aria-label="Demo video of OpenFlow: hold a shortcut to dictate, Whisper transcribes on your PC, and the text is pasted where you type">
               <source src="assets/videos/open-flow.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="assets/videos/open-flow.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -125,16 +137,16 @@
             <p>A Windows voice-typing app powered by Whisper that runs entirely on your PC — hold a shortcut, speak, and the text lands where you type. No account, no subscription, works offline.</p>
             <ul class="tags" aria-label="Technologies"><li>Rust</li><li>Python</li><li>Whisper</li></ul>
             <div class="project-links">
-              <a class="text-link" href="open-flow.html">Case study <span aria-hidden="true">→</span></a>
-              <a class="text-link" href="https://github.com/Wong-Zhen-Yi/OpenFlow" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="open-flow.html" aria-label="OpenFlow case study">Case study <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="https://github.com/Wong-Zhen-Yi/OpenFlow" target="_blank" rel="noopener noreferrer" aria-label="OpenFlow source code on GitHub (opens in new tab)">Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
-
         <article class="app-card" aria-labelledby="open-cut-studio-title">
           <div class="card-media">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/open-cut-studio-poster.webp" aria-label="Demo video of OpenCutStudio: project library, timeline editing, inspector, MCP assistant connection and export">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/open-cut-studio-poster.webp" width="1440" height="900" aria-label="Demo video of OpenCutStudio: project library, timeline editing, inspector, MCP assistant connection and export">
               <source src="assets/videos/open-cut-studio.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="assets/videos/open-cut-studio.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -149,8 +161,9 @@
 
         <article class="app-card" aria-labelledby="semicon-title">
           <div class="card-media">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/semicon-industry-singapore-poster.webp" aria-label="Demo video of Singapore Semiconductor Terminal: fab map, companies, facilities, suppliers, live news and shortlists">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/semicon-industry-singapore-poster.webp" width="1440" height="900" aria-label="Demo video of Semicon Industry Singapore: fab map, companies, facilities, suppliers, live news and shortlists">
               <source src="assets/videos/semicon-industry-singapore.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="assets/videos/semicon-industry-singapore.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -165,8 +178,9 @@
 
         <article class="app-card" aria-labelledby="device-simulator-title">
           <div class="card-media card-media-device-simulator">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/device-simulator-poster.webp" aria-label="Demo video of Device Simulator: testing iPhone web UIs on Linux with Playwright WebKit, CLI commands, device geometry and MCP tools for AI agents">
+            <video muted loop playsinline controls preload="none" data-demo poster="assets/device-simulator-poster.webp" width="1440" height="900" aria-label="Demo video of Device Simulator: testing iPhone web UIs on Linux with Playwright WebKit, CLI commands, device geometry and MCP tools for AI agents">
               <source src="assets/videos/device-simulator.mp4" type="video/mp4">
+              <p>Your browser cannot play this demo video. <a href="assets/videos/device-simulator.mp4">Download the MP4</a>.</p>
             </video>
           </div>
           <div class="card-body">
@@ -197,9 +211,34 @@
     </div>
   </footer>
   <script>
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
-    }
+    // Play demo videos only while they are on screen, and never for
+    // reduced-motion or data-saver visitors. Native controls stay
+    // available so anyone can pause, replay or seek.
+    (function () {
+      var videos = document.querySelectorAll("video[data-demo]");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        (navigator.connection && navigator.connection.saveData);
+      if (still || !("IntersectionObserver" in window)) return;
+      videos.forEach(function (v) {
+        v.addEventListener("pause", function () {
+          if (!v.dataset.offscreen) v.dataset.manual = "1";
+        });
+        v.addEventListener("play", function () { delete v.dataset.manual; });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            delete v.dataset.offscreen;
+            if (!v.dataset.manual) v.play().catch(function () {});
+          } else {
+            v.dataset.offscreen = "1";
+            v.pause();
+          }
+        });
+      }, { threshold: 0.4 });
+      videos.forEach(function (v) { io.observe(v); });
+    })();
   </script>
 </body>
 </html>
