@@ -1,20 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#14121d">
+  <link rel="canonical" href="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/computer-link.html">
+  <meta property="og:url" content="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/computer-link.html">
   <meta name="description" content="How Wong Zhen Yi built Computer Link, a remote desktop and file transfer tool for your own computers over Tailscale or a LAN.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Computer Link | Wong Zhen Yi">
   <meta property="og:description" content="How Wong Zhen Yi built Computer Link, a remote desktop and file transfer tool for your own computers over Tailscale or a LAN.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/Wong-Zhen-Yi/Wong-Coding-Portfolio/main/assets/computer-link-launcher.webp">
+  <meta property="og:image" content="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/assets/computer-link-launcher.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Link launcher with simulated devices">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Computer Link | Wong Zhen Yi">
   <meta name="twitter:description" content="How Wong Zhen Yi built Computer Link, a remote desktop and file transfer tool for your own computers over Tailscale or a LAN.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/Wong-Zhen-Yi/Wong-Coding-Portfolio/main/assets/computer-link-launcher.webp">
+  <meta name="twitter:image" content="https://wong-zhen-yi.github.io/Wong-Coding-Portfolio/assets/computer-link-launcher.jpg">
   <title>Computer Link | Wong Zhen Yi</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -30,19 +37,21 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="shell case-study">
+  <main id="main" tabindex="-1" class="shell case-study">
     <header class="case-header">
       <a class="text-link" href="index.html#work"><span aria-hidden="true">←</span> All projects</a>
       <h1>Computer Link</h1>
       <p class="hero-description">Remote desktop and file transfer between your own computers over Tailscale or a LAN.</p>
       <ul class="tags" aria-label="Technologies"><li>Rust</li><li>GStreamer</li><li>QUIC</li></ul>
+      <p class="private-note">Source code is in a private repository.</p>
     </header>
 
     <figure class="case-cover">
       <div class="case-image case-image-computer">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/computer-link-launcher.webp" width="1440" height="900" style="display:block;width:100%;height:auto;border-radius:.65rem" aria-label="Demo video of Computer Link: launcher, remote desktop controls, streaming, file transfer and phone power controls">
+        <video muted loop playsinline controls preload="none" data-demo poster="assets/computer-link-launcher.webp" width="1440" height="900" class="case-video" aria-label="Demo video of Computer Link: launcher, remote desktop controls, streaming, file transfer and phone power controls">
           <source src="assets/videos/computer-link.mp4" type="video/mp4">
-        </video>
+              <p>Your browser cannot play this demo video. <a href="assets/videos/computer-link.mp4">Download the MP4</a>.</p>
+            </video>
       </div>
       <figcaption>Computer Link in 26 seconds: pair through Tailscale, connect, stream, move files, and control power from your phone.</figcaption>
     </figure>
@@ -72,7 +81,7 @@
 
     <section class="case-section" aria-labelledby="try-it">
       <h2 id="try-it">Availability</h2>
-      <p>Computer Link is a personal project. The source repository is private, and there is no public download. The demo above shows how I use it.</p>
+      <p>Computer Link is a personal project with no public download. Build and setup instructions are available in the private repository.</p>
     </section>
   </main>
   <footer class="site-footer">
@@ -82,9 +91,34 @@
     </div>
   </footer>
   <script>
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
-    }
+    // Play demo videos only while they are on screen, and never for
+    // reduced-motion or data-saver visitors. Native controls stay
+    // available so anyone can pause, replay or seek.
+    (function () {
+      var videos = document.querySelectorAll("video[data-demo]");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        (navigator.connection && navigator.connection.saveData);
+      if (still || !("IntersectionObserver" in window)) return;
+      videos.forEach(function (v) {
+        v.addEventListener("pause", function () {
+          if (!v.dataset.offscreen) v.dataset.manual = "1";
+        });
+        v.addEventListener("play", function () { delete v.dataset.manual; });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            delete v.dataset.offscreen;
+            if (!v.dataset.manual) v.play().catch(function () {});
+          } else {
+            v.dataset.offscreen = "1";
+            v.pause();
+          }
+        });
+      }, { threshold: 0.4 });
+      videos.forEach(function (v) { io.observe(v); });
+    })();
   </script>
 </body>
 </html>
