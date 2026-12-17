@@ -217,6 +217,14 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 .text-link:hover { text-decoration: underline; }
+.private-repo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 650;
+}
 .feature-art {
   position: relative;
   display: grid;
@@ -371,6 +379,7 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
 .card-media-rubicon { background: var(--rubicon-panel); }
 .card-media-tabs { background: var(--tab-panel); }
 .card-media-open-flow { background: var(--open-flow-panel); }
+.card-media-device-simulator { background: #1d2b2e; }
 .card-media video {
   display: block;
   inline-size: 100%;
