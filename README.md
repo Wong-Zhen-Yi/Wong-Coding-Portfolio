@@ -11,3 +11,21 @@ Open `index.html` in a browser. The site uses HTML and CSS and works without a b
 - `404.html`, `sitemap.xml`, and `robots.txt` cover missing pages and search engines.
 - `styles.css` contains the shared styles and palette.
 - `assets/` contains the demo screenshots, videos, posters, social-preview images, icon, and the self-hosted Bricolage Grotesque font and its license.
+
+## Updating the portfolio
+
+The three large showcases and five additional projects live in `index.html`. Keep the contact details in sync with `assets/Wong-Zhen-Yi-Resume.pdf`. All eight videos are local and start on request. Shared playback and fallback behaviour lives in `video.js`.
+
+The Budget Terminal benchmark is a three-run median for the synthetic pair discovery probe at revision `27e70909`. When updating it, check equivalence and update the homepage, case study and bar width together.
+
+## Browser checks
+
+Run these commands from the repository root with Node.js installed. The dependencies are for testing only.
+
+```sh
+npm install --no-save --package-lock=false playwright-core@1.58.2
+npx playwright-core install --with-deps webkit
+node tests/portfolio.cjs
+```
+
+GitHub Actions runs the same checks on pushes and pull requests.

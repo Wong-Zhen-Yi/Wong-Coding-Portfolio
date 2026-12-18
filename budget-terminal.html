@@ -33,6 +33,8 @@
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
         <a href="index.html#about">About</a>
+        <a href="index.html#engineering">Engineering</a>
+        <a href="index.html#contact">Contact</a>
         <a class="nav-github" href="https://github.com/Wong-Zhen-Yi" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -74,6 +76,36 @@
           <p>Tables with 200 or more rows render the visible rows and a small buffer. Sorting, filtering, and export still use the whole table.</p>
         </article>
       </div>
+    </section>
+
+    <section class="case-section" id="architecture" aria-labelledby="flow-title">
+      <h2 id="flow-title">Rendering a window into the data</h2>
+      <figure>
+        <ol class="flow"><li>All records</li><li>Filter and sort</li><li>Visible rows + buffer</li><li>Rendered table</li></ol>
+        <figcaption>Export uses the complete filtered result, even when the screen shows only a few rows.</figcaption>
+      </figure>
+      <p>At 200 rows, the table switches to virtualisation. This limits the number of elements React needs to render, but it also means a row outside the viewport may have no corresponding HTML element. Export therefore needs to read the data directly.</p>
+      <details>
+        <summary>How to check this behaviour</summary>
+        <p>Compare 199 and 200 rows. Sort by value, filter the list and export it from two scroll positions. Both exports should contain the same records in the same order.</p>
+      </details>
+    </section>
+
+    <section class="case-section" id="benchmark" aria-labelledby="benchmark-title">
+      <h2 id="benchmark-title">Screening 780 pairs in 246 ms</h2>
+      <p>The original calculation built a full price spread for every possible pair of stocks. The new version cleans each history once, compares correlations first and reserves the full calculation for shortlisted pairs.</p>
+      <figure>
+        <div class="timings">
+          <strong>Original</strong><span>1,459 ms</span>
+          <strong>Optimised</strong><span>246 ms</span>
+        </div>
+        <figcaption>Median of three runs per implementation on the same machine. The optimised calculation took 83% less time and returned identical results.</figcaption>
+      </figure>
+      <details>
+        <summary>Benchmark method and scope</summary>
+        <p>The test used 40 synthetic symbol histories with 740 observations each. It measures the pair calculation alone. Worker startup, network requests and rendering are outside these timings. Results vary by machine.</p>
+        <p>Tested on revision <code>27e70909</code> with Node.js 26.13.1. From the Budget Terminal repository, run <code>npm run probe:quant-performance --workspace budget-terminal-desktop</code> after installing dependencies.</p>
+      </details>
     </section>
 
     <section class="case-section" aria-labelledby="gallery-title">

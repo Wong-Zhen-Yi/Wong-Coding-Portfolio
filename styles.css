@@ -280,10 +280,10 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
   .terminal-tile { inline-size: 34%; }
 }
 
-/* Project grid: 4 apps per row on desktop */
+/* Project cards */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   align-items: stretch;
 }
@@ -304,7 +304,7 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
 .card-media-rubicon { background: var(--rubicon-panel); }
 .card-media-tabs { background: var(--tab-panel); }
 .card-media-open-flow { background: var(--open-flow-panel); }
-.card-media video {
+.card-media video, .card-media img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
@@ -324,9 +324,6 @@ figcaption { margin-block-start: .55rem; color: var(--muted); font-size: .88rem;
 }
 .card-body .tags { margin-block: .85rem .35rem; }
 .card-body .project-links { margin-block-start: auto; }
-@media (max-width: 72rem) {
-  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 52rem) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -352,3 +349,87 @@ video:focus-visible { outline: .16rem solid var(--accent); outline-offset: .25re
   font-weight: 650;
 }
 main:focus { outline: none; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.45rem; }
+.hero-description { max-inline-size: 45ch; }
+.featured { display: grid; gap: 1.5rem; }
+.featured .app-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(20rem, 1fr);
+  align-items: center;
+}
+.featured .card-media { margin: clamp(.8rem, 1.8vw, 1.6rem); border-radius: .7rem; overflow: hidden; }
+.featured .card-body { padding: 1.6rem; }
+.featured h3 { font-size: clamp(2rem, 3vw, 2.7rem); }
+.features { padding-left: 1.15rem; margin: .8rem 0 0; font-size: .94rem; }
+.features li::marker { color: var(--accent); }
+.more, #engineering { margin-block-start: clamp(3rem, 7vw, 6rem); }
+.about h2, .about h3 { margin-bottom: 1rem; }
+.about h3 { font-size: 1.6rem; }
+dt { font-weight: 650; color: var(--accent); }
+dd { margin: 0 0 .65rem; color: var(--muted); }
+#contact { margin-bottom: 4rem; }
+#contact .actions { margin-top: 1.4rem; }
+details { margin-top: 1rem; max-width: 68ch; }
+summary { color: var(--accent); font-weight: 650; cursor: pointer; padding-block: .65rem; }
+summary:hover { text-decoration: underline; }
+details h4 { margin: .55rem 0; }
+details p { color: var(--muted); margin-top: .55rem; }
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.flow li {
+  position: relative;
+  text-align: center;
+  align-content: center;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.flow li + li::before {
+  content: '→';
+  position: absolute;
+  left: -2rem;
+  width: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+}
+h1, h2, h3, .button { overflow-wrap: anywhere; }
+@media (max-width: 56rem) {
+  .featured .app-card { grid-template-columns: minmax(0, 1fr); }
+  .featured .card-body { padding: .75rem 1.2rem 1.25rem; }
+  .flow { grid-template-columns: 1fr; }
+  .flow li + li::before { content: '↓'; top: -1rem; left: calc(50% - 1rem); }
+  .header-inner { justify-content: center; }
+}
+@media (max-width: 36rem) {
+  nav { justify-content: center; column-gap: .8rem; }
+  nav a { font-size: .83rem; }
+  .hero-art { display: none; }
+  .hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+  .case-header h1 { font-size: clamp(2rem, 9vw, 3rem); }
+}
+.timings {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .8rem 1.3rem;
+  max-width: 42rem;
+  margin-top: 1.5rem;
+}
+.timings span { font-variant-numeric: tabular-nums; }
+.timings span::after {
+  display: block;
+  content: "";
+  background: var(--muted);
+  height: .65rem;
+  border-radius: 1rem;
+  margin-top: .3rem;
+}
+.timings span:last-child::after { width: 16.86%; background: var(--accent); }
+.case-section code { overflow-wrap: anywhere; }

@@ -33,6 +33,8 @@
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
         <a href="index.html#about">About</a>
+        <a href="index.html#engineering">Engineering</a>
+        <a href="index.html#contact">Contact</a>
         <a class="nav-github" href="https://github.com/Wong-Zhen-Yi" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -66,17 +68,30 @@
       <div class="decisions">
         <article>
           <h3>Keep the host responsive</h3>
-          <p>On Linux X11, the host copies the screen through shared memory instead of grabbing the X server, so games and other apps keep their frame rate while the session streams.</p>
+          <p>On Linux X11, the host copies the screen through shared memory instead of grabbing the X server, to reduce interference with other applications.</p>
         </article>
         <article>
           <h3>Prefer hardware encode</h3>
-          <p>Encoding tries NVIDIA NVENC first when available, then other platform hardware encoders, then software, so streaming stays light on the host CPU.</p>
+          <p>Encoding tries NVIDIA NVENC first when available, then other platform hardware encoders, then software if hardware encoding is unavailable.</p>
         </article>
         <article>
           <h3>Move files without a session</h3>
           <p>Send and sync files over the LAN without opening a desktop session. Phone power controls for sleep, wake, restart, and shutdown pair over Tailscale.</p>
         </article>
       </div>
+    </section>
+
+    <section class="case-section" id="architecture" aria-labelledby="flow-title">
+      <h2 id="flow-title">From capture to playback</h2>
+      <figure>
+        <ol class="flow"><li>Host capture</li><li>H.264 + Opus</li><li>QUIC transport</li><li>Client playback</li></ol>
+        <figcaption>GStreamer captures the desktop and system audio. The encoded streams share one connection.</figcaption>
+      </figure>
+      <p>A hardware encoder can leave more CPU time for the application being streamed. Software encoding keeps the session available on hosts without a supported GPU, at the cost of more CPU work. File transfers can run without starting this pipeline.</p>
+      <details>
+        <summary>How to check this behaviour</summary>
+        <p>Compare hardware and software encoding at the same resolution and frame rate. Record host CPU usage and dropped frames separately from network latency. A codec benchmark alone cannot measure the delay a remote user experiences.</p>
+      </details>
     </section>
 
     <section class="case-section" aria-labelledby="try-it">
@@ -90,35 +105,6 @@
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-  <script>
-    // Play demo videos only while they are on screen, and never for
-    // reduced-motion or data-saver visitors. Native controls stay
-    // available so anyone can pause, replay or seek.
-    (function () {
-      var videos = document.querySelectorAll("video[data-demo]");
-      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        (navigator.connection && navigator.connection.saveData);
-      if (still || !("IntersectionObserver" in window)) return;
-      videos.forEach(function (v) {
-        v.addEventListener("pause", function () {
-          if (!v.dataset.offscreen) v.dataset.manual = "1";
-        });
-        v.addEventListener("play", function () { delete v.dataset.manual; });
-      });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) {
-            delete v.dataset.offscreen;
-            if (!v.dataset.manual) v.play().catch(function () {});
-          } else {
-            v.dataset.offscreen = "1";
-            v.pause();
-          }
-        });
-      }, { threshold: 0.4 });
-      videos.forEach(function (v) { io.observe(v); });
-    })();
-  </script>
+  <script src="video.js" defer></script>
 </body>
 </html>
