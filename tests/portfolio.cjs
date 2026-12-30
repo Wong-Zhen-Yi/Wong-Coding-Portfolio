@@ -36,11 +36,27 @@ async function run() {
         assert.equal(await page.locator('.featured video').count(),3)
         assert.equal(await page.locator('video').count(),8)
         assert.ok(await page.locator('video').evaluateAll(nodes => nodes.every(v => v.paused && v.controls && !v.autoplay)))
+        const computerLinkCard = page.locator('article[aria-labelledby="computer-link-title"]')
+        assert.equal(await computerLinkCard.locator('.private-repo').count(),0)
+        assert.equal(await computerLinkCard.locator('a[href="https://github.com/Wong-Zhen-Yi/computer-link"]').count(),1)
+        for (const title of ['Render Link','Zombied','Repo Macro','File Manager','Linux Fan Control','Monitor Chooser','local-llm','Deb Installer']) {
+          assert.equal(await page.getByRole('heading', {name: title, exact: true}).count(),1, title)
+        }
+        assert.equal(await page.locator('article[aria-labelledby="zombied-title"] a[href="https://github.com/Wong-Zhen-Yi/zombied"]').count(),1)
+        for (const id of ['render-link-title','repo-macro-title','file-manager-title','fan-control-title','monitor-chooser-title','local-llm-title','deb-installer-title']) {
+          const card = page.locator(`article[aria-labelledby="${id}"]`)
+          assert.equal(await card.locator('.private-repo').count(),1, id)
+          assert.equal(await card.locator('a[href*="github.com"]').count(),0, id)
+        }
         if (process.env.PREVIEW) await page.screenshot({path:'/tmp/wong-'+width+'.png'})
+      }
+      if (file === 'computer-link.html') {
+        assert.equal(await page.locator('.private-note').count(),0)
+        assert.ok(await page.locator('a[href="https://github.com/Wong-Zhen-Yi/computer-link"]').count() >= 1)
       }
       if (file === 'index.html') {
         for (const summary of await page.locator('summary').all()) await summary.click()
-        assert.equal(await page.locator('details[open]').count(),3)
+        assert.equal(await page.locator('details[open]').count(),4)
         await page.locator('video source').first().dispatchEvent('error')
         assert.equal(await page.locator('.card-media img').count(),1)
       }
