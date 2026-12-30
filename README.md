@@ -23,7 +23,7 @@ The Budget Terminal benchmark is a three-run median for the synthetic pair disco
 Run these commands from the repository root with Node.js installed. The dependencies are for testing only.
 
 ```sh
-npm install --no-save --package-lock=false playwright-core@1.58.2
+npm install --no-save --package-lock=false playwright-core@1.66.1
 npx playwright-core install --with-deps webkit
 node tests/portfolio.cjs
 ```
